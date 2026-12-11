@@ -1,0 +1,13 @@
+[
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos),",
+  ".ddev.site, or with `--runtime docker|podman|kubernetes|lando|docksal` on that runtime, at the address the build prints (the back office at /admin-workspace), with the demo catalog unless `--demo-catalog no`.",
+  "\"` runs the console of the shop (bin/console) in it,",
+  "` says what the shop is; `--run \"",
+  "` sets up webship-js with the PrestaShop step pack; `--run` runs the suite.",
+  "`bash cmd-prestashop-project.sh",
+  "`bash cmd-tools-add-users.sh",
+  "`bash cmd-tools-prestashop-cli.sh",
+  "`bash cmd-tools-testing.sh",
+  "in a container like every other project: on DDEV by default, at https://",
+  "prestashop` adds the same accounts."
+]
