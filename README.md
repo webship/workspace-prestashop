@@ -1,5 +1,9 @@
 # @webship.co/workspace-prestashop
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-prestashop) · [GitHub](https://github.com/webship/workspace-prestashop) · [Issues](https://github.com/webship/workspace-prestashop/issues) · [Releases](https://github.com/webship/workspace-prestashop/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/prestashop) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 PrestaShop for the [Webship Workspace](https://github.com/webship/workspace) dashboard: a builder
 that makes a real PrestaShop shop in a container, a console tool for the shops it built, the default
 accounts, the [PrestaShop step pack](https://github.com/webship/prestashop-steps) wired into the
@@ -16,15 +20,17 @@ Only the open-source release is built, on the 9.x line. Nothing outside the shop
 account of a vendor, no marketplace, no paid module, no payment method that calls a service, and no
 e-mail that leaves the shop.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
-bash core/scripts/plugins.sh --require github:webship/workspace-prestashop   # npm install into the dashboard
+bash core/scripts/plugins.sh --require @webship.co/workspace-prestashop   # npm install into the dashboard
 bash core/scripts/plugins.sh --activate prestashop                            # plugins.prestashop in settings.yml
 bash core/scripts/plugins.sh --install prestashop                             # commands, functions, args, AI items
 bash core/scripts/plugins.sh --configure prestashop                           # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require prestashop --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is
 idempotent. `--uninstall` removes what it placed; an AI item you edited stays.
@@ -83,6 +89,19 @@ A workspace that knows none of this (Webship Workspace 1.0.8 and older) ignores 
 
 The `workspacePlugin` block in `package.json` is the manifest the installer reads.
 
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of PrestaShop (the build makes them with its own tools).
+
+| User | Role in PrestaShop | What they can do |
+| --- | --- | --- |
+| `administrator` | SuperAdmin | Everything |
+| `salesman` | Salesman | Orders and customers |
+| `customer` | Customer | Storefront account |
+| `shopper` | Customer | Second customer |
+
+Roles as PrestaShop documents them: https://docs.prestashop-project.org/v.8-documentation/user-guide/configuring-shop/advanced-parameters/team/profiles
+
 ## The commands
 
 Run them from a sites folder. `--help` is safe on both.
@@ -125,7 +144,6 @@ What the build does to keep the shop to itself:
 An employee and a customer sign in with their e-mail address: the SuperAdmin with the address of
 the workspace account. The shop asks for a password of 8 characters or more: `--install` stops
 before it starts when the workspace account's is shorter.
-
 
 ### Runtimes
 
